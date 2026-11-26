@@ -38,7 +38,7 @@
 <body>
 <div class="hoja">
   <h1>Panel de tickets cerrados</h1>
-  <p class="sub">Tres botones en la barra de favoritos que arman los reportes adentro de Redmine.</p>
+  <p class="sub">Tres botones para Redmine y uno para el Siebel de ADP, en la barra de favoritos.</p>
 
   <h2>Instalación</h2>
   <p>Mostrá la barra de favoritos (<code>Ctrl+Shift+B</code>) y arrastrá cada botón hasta ahí.</p>
@@ -62,6 +62,17 @@
   </div>
   <p><button class="copiar" data-copiar="bme">Copiar el código</button></p>
 
+  <h2>En el Siebel de ADP (VDI)</h2>
+  <div class="arrastrable">
+    <a class="bm" id="bms" href="#">Estado de SR</a>
+    <span>Status y Resolved On de una lista de SR, listo para Excel</span>
+  </div>
+  <p><button class="copiar" data-copiar="bms">Copiar el código</button>
+     <span class="nota" id="estado-siebel"></span></p>
+  <p class="nota">Este lleva el código completo adentro del favorito: no necesita llegar a
+     GitHub desde la VDI. Copiá el código acá, y en el Chrome de la VDI creá un favorito
+     nuevo y pegalo en la dirección.</p>
+
   <p class="nota">Si preferís cargarlos a mano: nuevo favorito, y en el campo de dirección
      pegás el código copiado.</p>
 
@@ -83,6 +94,13 @@
   <p class="nota">Si cambia la cartera de clientes o entra alguien al equipo, se editan las
      listas <code>ADP</code> y <code>EQUIPO</code> arriba de <code>equipo.js</code>.</p>
 
+  <p><b>Estado de SR</b> corre dentro del Siebel de ADP, desde cualquier pantalla. Pegás la
+     columna N° ADP del Excel y tocás Consultar: por cada SR usa la lupa, igual que a mano, y
+     lee Status, Sub-Status, Resolved On y Date Closed de la lista donde te deja, sin entrar al
+     ticket. Al final deja la tabla copiada, en el mismo orden y con fechas dd/mm/aaaa, para
+     pegar al lado de tu lista. Es solo lectura: no hace Query, New ni Save. Si algo se traba,
+     el botón Diagnóstico copia lo necesario para revisarlo.</p>
+
   <h2>Por qué funciona así</h2>
   <p class="aviso">El código corre dentro de la página de Redmine, o sea que usa la sesión que
      ya tenés abierta. No hay API key para guardar en ningún lado, y no hay que pedir permisos
@@ -103,8 +121,17 @@
   const codigos = {
     bm: armar("dash.js"),
     bmx: armar("excel.js"),
-    bme: armar("equipo.js")
+    bme: armar("equipo.js"),
+    bms: "javascript:void 0"
   };
+
+  /* El de Siebel va completo (la VDI puede no llegar a GitHub Pages). */
+  fetch("siebel.js?" + Date.now()).then(r => r.text()).then(c => {
+    codigos.bms = "javascript:" + encodeURIComponent(c);
+    document.getElementById("bms").href = codigos.bms;
+  }).catch(() => {
+    document.getElementById("estado-siebel").textContent = "No se pudo cargar el código de Siebel.";
+  });
 
   for (const id in codigos) {
     const a = document.getElementById(id);
