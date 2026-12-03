@@ -13,7 +13,7 @@
              "j-p-morgan", "kyndryl", "national-oliwell-varco", "vylor", "weatherford"];
   const PADRE_ADP = "soporte-adp";
   /* Equipo de ADP, por id de usuario de Redmine. */
-  const EQUIPO = [36, 17, 70, 80, 56, 26];
+  const EQUIPO = [36, 17, 70, 80, 56, 26, 48, 102];  /* 48 Federico Di Pizio, 102 Luciano Pina */
 
   const hoy = new Date();
   const iso = d => d.toISOString().slice(0, 10);
