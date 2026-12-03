@@ -6,10 +6,12 @@
   const previo = document.getElementById(ID);
   if (previo) { previo.remove(); document.body.style.overflow = ""; return; }
 
-  /* Clientes de ADP, por identificador de proyecto. Editá esta lista si cambia la cartera. */
+  /* Clientes de ADP, por identificador de proyecto. Además se suman solos todos los
+     subproyectos de SOPORTE ADP, así un cliente nuevo entra sin tocar esta lista. */
   const ADP = ["amex", "bunge", "cargill", "corteva", "dow", "faurecia", "general-motors",
              "global-business-travel", "halliburton", "ibm", "john-deere", "jhonson-jhonson",
-             "j-p-morgan", "kyndryl", "national-oliwell-varco", "weatherford"];
+             "j-p-morgan", "kyndryl", "national-oliwell-varco", "vylor", "weatherford"];
+  const PADRE_ADP = "soporte-adp";
   /* Equipo de ADP, por id de usuario de Redmine. */
   const EQUIPO = [36, 17, 70, 80, 56, 26];
 
@@ -180,7 +182,9 @@
   try {
     yo = (await pedir("/users/current.json", [])).user;
     const proys = await paginarPares("/projects.json", "projects", []);
-    proyectosADP = proys.filter(p => ADP.includes(p.identifier)).map(p => p.id);
+    const padre = proys.find(p => p.identifier === PADRE_ADP);
+    proyectosADP = proys.filter(p => ADP.includes(p.identifier) ||
+      (padre && p.parent && p.parent.id === padre.id)).map(p => p.id);
 
     /* /users.json pide admin; las membresías no y alcanzan para id y nombre. */
     const lotes = await Promise.all(
